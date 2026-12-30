@@ -1,0 +1,40 @@
+Pico Personal Use License 1.0
+
+Copyright © Tony Huynh. All rights reserved except as expressly granted below.
+
+1. Scope
+
+This license covers Tony Huynh's original Pico software, including its source
+code, desktop applications, web demo, artwork, models and animations
+(collectively, "Pico"). Third-party components remain subject to their own
+licenses. In particular, the bundled Bricolage Grotesque font is licensed
+under the SIL Open Font License 1.1. See docs/fonts/OFL.txt.
+
+2. Free personal use
+
+You may download, install, run, study, compile and privately modify Pico
+free of charge for your own personal, non-commercial use. You may keep
+personal backup copies. Keep the copyright and license notices with your
+copies. This permission is non-exclusive, worldwide and non-transferable.
+
+3. Commercial use and distribution
+
+You may not use Pico or any part of it, including modified versions, for
+commercial purposes without prior written permission from Tony Huynh.
+This includes selling, renting or licensing Pico, bundling it with a
+commercial product, offering it as a paid service, or using it in advertising,
+sponsored content or other revenue-generating activities.
+
+You may share links to the official Pico repository, website and releases.
+This license does not grant permission to redistribute or sublicense Pico
+or modified versions. It does not limit rights independently granted by
+GitHub's Terms of Service, including viewing and forking a public repository
+on GitHub, or rights that applicable law does not allow to be restricted.
+
+4. Warranty and liability
+
+To the fullest extent permitted by applicable law, Pico is provided "as is"
+without warranties of any kind. To the same extent, the copyright holder
+is not liable for damages arising from use of Pico.
+
+For commercial licensing or other permissions, contact huynhn.tony@gmail.com.

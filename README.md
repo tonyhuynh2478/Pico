@@ -24,3 +24,9 @@ Pico observes mouse activity and uses keyboard event counts to animate typing. T
 ## Version
 
 7.30 (88) · Created by Tony Huynh
+
+## License
+
+Pico is free for **personal, non-commercial use**. You may build and modify it privately. To share Pico, link to the official releases. Commercial use or redistribution requires prior written permission from Tony Huynh.
+
+Read the [Pico Personal Use License](LICENSE) or [contact Tony](mailto:huynhn.tony@gmail.com) for other uses. The bundled Bricolage Grotesque font has its own [SIL Open Font License](docs/fonts/OFL.txt).
