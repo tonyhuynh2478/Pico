@@ -1,0 +1,24 @@
+# Pico
+
+A 3D desktop cat for Apple Silicon Macs running macOS 14 or later. Built with Swift, AppKit and Metal.
+
+Pico walks, runs and flies after the pointer. Scroll to flip, click to drop food, or drag Pico to the house or hanging hook. Use the menu bar or Dock menu to change the coat, size and name.
+
+## Build and run
+
+Install Xcode Command Line Tools and Python 3. From the repository root, run
+
+```sh
+./build.sh
+open build/Pico.app
+```
+
+The build uses ad hoc signing. It does not include an Apple Developer ID signature or notarization.
+
+## Input and permissions
+
+Pico observes mouse activity and uses keyboard event counts to animate typing. The optional Move Aside While Typing feature requests Accessibility permission to detect editable fields and their bounds. Without permission, typing detection is approximate.
+
+## Version
+
+7.30 (88) · Created by Tony Huynh
