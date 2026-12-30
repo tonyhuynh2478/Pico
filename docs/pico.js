@@ -13,7 +13,7 @@ let t=now(),last=t,dt=.016,mode='hang',since=t,activity=t,quiet=t,mouse=copy(p),
 let size=2,scale=1,coatPace=1,followDelay=0,lookTime=t,held=null,drag=null,transition=null,meal=null,toss=null,home=null,flips=0,rollSign=1,spinSpeed=0;
 let target=null,targetMove=0,shakeAt=-9,shakeHistory=[],lastMotion=point(0,0),lastStep=0,typingAt=-9,typingPlace=null,impactAt=-10,heartAt=-10;
 let queue=[],drops=[],snackIndex=0,call=null,idle=null,edge=false,hidden=false,wasTyping=false,spinAnchor=null;
-const sizePx=()=>[66,96,138][size]*min(1,W()/500+.19);
+const sizePx=()=>[66,96,138][size]*min(1,W()/500+.19,mode==="hang"&&!pin?max(.42,(H()-200)/250):1);
 const limit=(a,r=sizePx()*.4)=>point(clamp(a.x,r,W()-r),clamp(a.y,r,H()-r));
 const approach=(a,b,k)=>mix(a,b,1-exp(-dt*k));
 const diff=(a,b)=>atan2(sin(a-b),cos(a-b));
@@ -380,7 +380,7 @@ window.addEventListener('pointerup',e=>{
 window.onpointercancel=()=>{if(drag)drop();drag=held=null};
 $('stage').onpointerdown=e=>{if(e.button===0){move(coords(e));feed(mouse)}};
 window.addEventListener('wheel',e=>{
- if(e.target.closest('textarea,dialog,#guide')||abs(e.deltaY)<abs(e.deltaX))return;
+ if(e.target.closest('textarea,dialog')||abs(e.deltaY)<abs(e.deltaX))return;
  if(mode==='hang'&&pin)return;
  if(mode==='hang')releaseFromHook();
  if(!['free','watch'].includes(mode))return;
@@ -402,10 +402,6 @@ function choice(id,fn){
 choice('coat',(i,b)=>{p.coat=document.body.dataset.coat=b.title.toLowerCase();coatPace=[1,1.14,.82][i]});
 choice('size',i=>size=i);
 function releaseFromHook(){pin=null;spinAnchor=null;v=point(0,0);if(mode==='home')release();else{rest();followDelay=Infinity}}
-$('how').onclick=()=>{let dl=document.querySelector('dl');dl.hidden=!dl.hidden;$('how').setAttribute('aria-expanded',!dl.hidden);$('how').lastElementChild.textContent=dl.hidden?'+':'−'};
-const compact=matchMedia('(max-width:940px), (max-height:670px)');
-function fitGuide(){if(compact.matches!==document.querySelector('dl').hidden)$('how').click()}
-compact.onchange=fitGuide;fitGuide();
 $('finder').onclick=()=>$('about').showModal();
 $('notes').onclick=()=>{$('paper').hidden=!$('paper').hidden;if(!$('paper').hidden){if(mode==='hang')releaseFromHook();
   const paper=$('paper');
@@ -437,6 +433,35 @@ function magnify(){
  });
  requestAnimationFrame(magnify)
 }
-window.onresize=()=>{if(mode==='hang'&&!pin){p.x=W()/2;p.y=H()*.49;mouse=copy(p)}else{if(pin)pin=limit(pin);Object.assign(p,limit(p))}};
-hang(null);
+// Keep the visible baseline above the guide. Bricolage's ink ends at
+// 0.81em in the 1em line box. Preserve the aspect ratio on shallow screens.
+function layout(){
+ const title=document.querySelector('h1'),guide=$('guide');
+ const w=W(),h=H(),pad=guide.offsetLeft;
+ const footer=document.querySelector('footer').getBoundingClientRect();
+ const available=footer.left<pad+224?footer.top-14:h-min(pad,24);
+ const top=title.offsetTop;
+ const full=w*.519;
+ guide.classList.toggle('dense',available-top-full*.82<220);
+ const wide=w>=900&&available-top-full*.82<165 || w>=450&&h<470;
+ guide.classList.toggle('wide',wide);
+ const underDock=pad+guide.offsetWidth+16>w/2-173;
+ const bottom=min(available,underDock?h-(h<=480?84:113):h);
+ const limitY=pad+guide.offsetWidth+8>footer.left?min(bottom,footer.top-9):bottom;
+ const latest=limitY-guide.offsetHeight;
+ const font=min(full,max(72,(latest-top-10)/.82));
+ title.style.fontSize=font+'px';
+ let y=min(latest,top+font*.82+clamp(w*.018,12,30));
+ let catY=h*.49;
+ if(guide.offsetWidth+pad>w/2-sizePx()*.52 && y<catY+sizePx()*.55){
+  if(latest>=catY+sizePx()*.55)y=catY+sizePx()*.55;
+  else {y=latest;catY=max(65,y-sizePx()*.6)}
+ }
+ guide.style.top=Math.round(y)+'px';
+ if(mode==='hang'&&!pin){p.x=w/2;p.y=catY;mouse=copy(p)}
+ else{if(pin)pin=limit(pin);Object.assign(p,limit(p))}
+}
+window.onresize=layout;
+hang(null);layout();
+document.fonts.ready.then(layout);
 requestAnimationFrame(frame);magnify();
