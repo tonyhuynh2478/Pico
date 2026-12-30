@@ -4,6 +4,8 @@ A 3D desktop cat for Apple Silicon Macs running macOS 14 or later. Built with Sw
 
 Pico walks, runs and flies after the pointer. Scroll to flip, click to drop food, or drag Pico to the house or hanging hook. Use the menu bar or Dock menu to change the coat, size and name.
 
+[Play with Pico in your browser](https://tonyhuynh2478.github.io/Pico/) · [Download Pico 7.30 for Mac](https://github.com/tonyhuynh2478/Pico/releases/download/v7.30/Pico-7.30-arm64.dmg)
+
 ## Build and run
 
 Install Xcode Command Line Tools and Python 3. From the repository root, run
